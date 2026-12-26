@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b13" />
+    <meta name="description" content="Neon Outpost — یک بازی تیراندازی اول‌شخص علمی‌تخیلی در مرورگر." />
+    <title>Neon Outpost | میدان نبرد</title>
+  </head>
+  <body>
+    <main id="game-root">
+      <div id="game-viewport" aria-label="نمای بازی سه‌بعدی"></div>
+      <div class="vignette"></div>
+
+      <section id="main-menu" class="screen active">
+        <div class="menu-card">
+          <div class="eyebrow"><span class="pulse-dot"></span> عملیات انفرادی · منطقه ۰۷</div>
+          <h1>NEON<br /><span>OUTPOST</span></h1>
+          <p class="subtitle">در تاریکی شهر صنعتی، هدف را پیدا کن و زنده بمان.</p>
+          <div class="menu-actions">
+            <button id="play-button" class="button button-primary">ورود به میدان <span>←</span></button>
+            <button id="weapons-button" class="button button-quiet">انتخاب تجهیزات</button>
+            <div class="menu-row">
+              <button id="how-button" class="button button-quiet">راهنما</button>
+              <button id="settings-button" class="button button-quiet">تنظیمات</button>
+              <button id="about-button" class="button button-quiet">درباره</button>
+            </div>
+          </div>
+          <div class="menu-footer"><span>یک رویارویی. بدون پشتیبان.</span><span>نسخه 1.0</span></div>
+        </div>
+        <div class="hero-mark"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cross"></div></div>
+      </section>
+
+      <section id="loadout-screen" class="screen">
+        <div class="panel wide-panel">
+          <button class="back-button" data-screen="main-menu">← بازگشت</button>
+          <div class="eyebrow">آماده‌سازی مأموریت</div>
+          <h2>تجهیزات و دشواری</h2>
+          <p class="muted">برای هر خانه یک سلاح انتخاب کن؛ بین آن‌ها در میدان با کلیدهای ۱ و ۲ جابه‌جا شو.</p>
+          <div class="loadout-grid">
+            <label class="field">سلاح اول
+              <select id="weapon-one">
+                <option value="pulse">Pulse Rifle · دقیق</option>
+                <option value="blaster">Energy Blaster · سریع</option>
+              </select>
+            </label>
+            <label class="field">سلاح دوم
+              <select id="weapon-two">
+                <option value="blaster">Energy Blaster · سریع</option>
+                <option value="pulse">Pulse Rifle · دقیق</option>
+              </select>
+            </label>
+            <label class="field">درجهٔ دشواری
+              <select id="difficulty">
+                <option value="easy">آسان</option>
+                <option value="normal" selected>عادی</option>
+                <option value="hard">سخت</option>
+              </select>
+            </label>
+          </div>
+          <div class="weapon-previews">
+            <div class="weapon-preview"><div class="weapon-icon pulse-icon">╱╲</div><div><b>Pulse Rifle</b><span>آسیب ۳۴ · خشاب ۱۸</span></div></div>
+            <div class="weapon-preview"><div class="weapon-icon blaster-icon">✳</div><div><b>Energy Blaster</b><span>آسیب ۲۰ · خشاب ۳۰</span></div></div>
+          </div>
+          <button id="start-mission" class="button button-primary">شروع مأموریت <span>←</span></button>
+        </div>
+      </section>
+
+      <section id="how-screen" class="screen">
+        <div class="panel">
+          <button class="back-button" data-screen="main-menu">← بازگشت</button>
+          <div class="eyebrow">راهنمای مأموریت</div><h2>کنترل‌ها</h2>
+          <div class="key-list">
+            <div><kbd>W A S D</kbd><span>حرکت · کلیدهای جهت‌دار هم پشتیبانی می‌شوند</span></div>
+            <div><kbd>Mouse</kbd><span>نگاه و نشانه‌گیری · کلیک چپ یا Space برای شلیک</span></div>
+            <div><kbd>Shift</kbd><span>دویدن</span></div><div><kbd>R</kbd><span>تعویض خشاب</span></div>
+            <div><kbd>1 / 2</kbd><span>تعویض سلاح</span></div><div><kbd>Esc</kbd><span>توقف / ادامه</span></div>
+          </div>
+          <p class="muted">برای شروع، نشانه‌گیر را روی حریف نگه دار. تیرها به موانع برخورد می‌کنند؛ از پوشش‌ها استفاده کن.</p>
+        </div>
+      </section>
+
+      <section id="settings-screen" class="screen">
+        <div class="panel">
+          <button class="back-button" data-screen="main-menu">← بازگشت</button>
+          <div class="eyebrow">تنظیمات بازی</div><h2>حساسیت نگاه</h2>
+          <label class="field">حساسیت ماوس <span id="sensitivity-value">0.002</span>
+            <input id="sensitivity" type="range" min="0.001" max="0.004" step="0.0002" value="0.002" />
+          </label>
+          <p class="muted">صدا به‌صورت افکت‌های سادهٔ تولیدشده در مرورگر پخش می‌شود.</p>
+        </div>
+      </section>
+
+      <section id="about-screen" class="screen">
+        <div class="panel">
+          <button class="back-button" data-screen="main-menu">← بازگشت</button>
+          <div class="eyebrow">دربارهٔ بازی</div><h2>آخرین خط دفاع</h2>
+          <p class="muted">Neon Outpost یک بازی اول‌شخص علمی‌تخیلی تک‌نفره است که با Three.js و WebGL ساخته شده. این نسخه از مدل‌های کم‌حجم procedural استفاده می‌کند و برای انتشار روی GitHub Pages آماده است.</p>
+          <div class="stat-strip"><span>THREE.JS</span><span>WEBGL</span><span>VITE</span></div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen">
+        <div class="panel compact-panel">
+          <div class="eyebrow">مأموریت متوقف شد</div><h2>نفس تازه کن.</h2>
+          <button id="resume-button" class="button button-primary">ادامهٔ بازی</button>
+          <button id="pause-restart" class="button button-quiet">شروع دوباره</button>
+          <button id="pause-menu" class="button button-quiet">بازگشت به منو</button>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen">
+        <div class="panel compact-panel">
+          <div class="eyebrow">گزارش عملیات</div><h2 id="end-title">مأموریت پایان یافت</h2>
+          <p id="end-message" class="muted"></p><div id="final-score" class="final-score">۰۰۰۰</div>
+          <button id="restart-button" class="button button-primary">تلاش دوباره</button>
+          <button id="end-menu" class="button button-quiet">بازگشت به منو</button>
+        </div>
+      </section>
+
+      <div id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="hud-box health-box"><div class="hud-label">سلامتی <span id="health-number">100</span></div><div class="bar"><span id="health-bar"></span></div></div>
+          <div class="hud-box target-box"><span class="target-dot"></span><div><span class="hud-label">وضعیت حریف</span><b id="enemy-status">گشت‌زنی</b></div></div>
+          <div class="hud-box score-box"><span class="hud-label">امتیاز</span><b id="score">0000</b></div>
+        </div>
+        <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+        <div id="hit-marker" class="hit-marker">×</div>
+        <div id="damage-flash" class="damage-flash"></div>
+        <canvas id="minimap" width="180" height="180" aria-label="نقشهٔ کوچک"></canvas>
+        <div class="hud-bottom">
+          <div class="ammo-box"><div><span class="hud-label">سلاح فعال</span><b id="weapon-name">PULSE RIFLE</b></div><div class="ammo-count"><b id="ammo-mag">18</b><span>/</span><span id="ammo-reserve">72</span></div><div id="reload-label">خشاب آماده</div></div>
+          <div id="toast" class="toast"></div>
+        </div>
+        <div class="controls-hint">WASD حرکت <span>·</span> SHIFT دویدن <span>·</span> R خشاب <span>·</span> 1 / 2 سلاح <span>·</span> ESC مکث</div>
+      </div>
+      <div id="lock-prompt" class="lock-prompt hidden">برای ادامه روی بازی کلیک کن</div>
+      <div id="webgl-error" class="webgl-error hidden"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
